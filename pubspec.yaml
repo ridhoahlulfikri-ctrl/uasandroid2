@@ -1,0 +1,43 @@
+name: doa_harian
+description: Aplikasi Doa Harian menggunakan Flutter dan SQLite.
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # SQLite
+  sqflite: ^2.4.2
+  path: ^1.9.1
+
+  # State Management
+  provider: ^6.1.5
+
+  # Icon
+  flutter_svg: ^2.2.0
+
+  # Font
+  google_fonts: ^6.3.1
+
+  # Date Format
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/images/
