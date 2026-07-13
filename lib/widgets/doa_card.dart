@@ -5,11 +5,13 @@ import '../models/doa_model.dart';
 class DoaCard extends StatelessWidget {
   final Doa doa;
   final VoidCallback? onTap;
+  final VoidCallback? onFavoriteTap;
 
   const DoaCard({
     super.key,
     required this.doa,
     this.onTap,
+    this.onFavoriteTap,
   });
 
   @override
@@ -30,7 +32,7 @@ class DoaCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.green.withOpacity(0.12),
+                  color: Colors.green.withValues(alpha: 0.12),
                   blurRadius: 12,
                   offset: const Offset(0, 6),
                 ),
@@ -74,9 +76,13 @@ class DoaCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Icon(
-                  isFavorite ? Icons.favorite : Icons.chevron_right,
-                  color: isFavorite ? Colors.red : Colors.grey,
+                IconButton(
+                  onPressed: onFavoriteTap,
+                  splashRadius: 24,
+                  icon: Icon(
+                    isFavorite ? Icons.favorite : Icons.favorite_border,
+                    color: isFavorite ? Colors.red : Colors.grey,
+                  ),
                 ),
               ],
             ),

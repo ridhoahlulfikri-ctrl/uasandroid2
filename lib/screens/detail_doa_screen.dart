@@ -115,7 +115,7 @@ class _DetailDoaScreenState extends State<DetailDoaScreen> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.2),
+                          color: Colors.white.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: const Icon(Icons.menu_book, color: Colors.white),
@@ -137,7 +137,7 @@ class _DetailDoaScreenState extends State<DetailDoaScreen> {
                   Text(
                     isFavorite ? 'Tersimpan sebagai favorit' : 'Bisa disimpan ke favorit',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white.withValues(alpha: 0.9),
                       fontSize: 14,
                     ),
                   ),

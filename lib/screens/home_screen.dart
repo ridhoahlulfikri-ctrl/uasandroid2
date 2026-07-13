@@ -83,6 +83,15 @@ class _HomeScreenState extends State<HomeScreen> {
     await loadData();
   }
 
+  Future<void> toggleFavorite(Doa doa) async {
+    await db.toggleFavorite(doa);
+    doa.favorite = doa.favorite == 1 ? 0 : 1;
+
+    setState(() {
+      filteredList = _applyFilters(doaList);
+    });
+  }
+
   Widget _buildFilterButton({
     required String label,
     required IconData icon,
@@ -182,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
+                            color: Colors.white.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: const Icon(Icons.auto_awesome, color: Colors.white),
@@ -198,7 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         hintText: "Cari doa...",
                         hintStyle: const TextStyle(color: Colors.white70),
                         filled: true,
-                        fillColor: Colors.white.withOpacity(0.2),
+                        fillColor: Colors.white.withValues(alpha: 0.2),
                         prefixIcon: const Icon(Icons.search, color: Colors.white),
                         suffixIcon: searchController.text.isEmpty
                             ? null
@@ -321,6 +330,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         if (result == true) {
                           loadData();
                         }
+                      },
+                      onFavoriteTap: () async {
+                        await toggleFavorite(doa);
                       },
                     );
                   }).toList(),
